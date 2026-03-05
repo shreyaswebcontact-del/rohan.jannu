@@ -1,0 +1,322 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Playfair Display', serif;
+    background-color: #92c9df;
+    /* Light blue background adjusted closer to figma */
+    color: #111;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* Navbar styles */
+.navbar {
+    margin: 20px 40px;
+}
+
+.nav-links {
+    background-color: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px);
+    /* Glassmorphism effect */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+    padding: 18px 45px;
+    display: flex;
+    gap: 35px;
+    width: 100%;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+    /* Soft shadow */
+    transition: all 0.3s ease;
+}
+
+.nav-links:hover {
+    background-color: rgba(255, 255, 255, 0.45);
+    box-shadow: 0 6px 40px rgba(0, 0, 0, 0.08);
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #222;
+    font-size: 1.15rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: #222;
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-links a:hover {
+    color: #000;
+}
+
+/* Main content area */
+main {
+    flex: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 0 40px;
+}
+
+/* Hero Section */
+.hero {
+    position: absolute;
+    top: 35%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 10;
+}
+
+.hero h1 {
+    font-size: 5rem;
+    font-weight: 500;
+    letter-spacing: -1px;
+    margin-bottom: 5px;
+}
+
+.hero h2 {
+    font-size: 2.5rem;
+    font-weight: 400;
+    color: #222;
+}
+
+/* Stats Card */
+.stats-card {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    background-color: rgba(255, 255, 255, 0.35);
+    border-radius: 90px;
+    padding: 30px 60px 50px 40px;
+    min-width: 250px;
+    z-index: 10;
+}
+
+.stats-card h3 {
+    font-size: 1.8rem;
+    font-weight: 400;
+    margin-bottom: 15px;
+    padding-left: 20px;
+}
+
+.stats-card p {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+/* Down Arrow */
+.down-arrow {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 50px;
+    background-color: rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    z-index: 10;
+}
+
+.down-arrow:hover {
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Hero Image Placeholder */
+.hero-image-placeholder {
+    position: absolute;
+    bottom: 0;
+    right: 5%;
+    width: 40%;
+    height: 70%;
+    /* Uncomment below to see placeholder boundary if needed */
+    /* border: 2px dashed rgba(0,0,0,0.2); */
+    /* border-radius: 20px 20px 0 0; */
+    z-index: 5;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.hero-image-placeholder img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: bottom;
+}
+
+/* Page Content Styles for Sub-pages */
+.page-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+}
+
+.content-container {
+    background-color: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 60px;
+    border-radius: 40px;
+    text-align: center;
+    max-width: 800px;
+    width: 90%;
+    z-index: 10;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    /* Sophisticated shadow */
+    animation: fadeIn 0.8s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.content-container h1 {
+    font-size: 3rem;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.content-container p {
+    font-size: 1.2rem;
+    line-height: 1.6;
+}
+
+/* Home Page New Sections */
+.features-section {
+    padding: 100px 40px;
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.features-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 3rem;
+    font-weight: 500;
+    margin-bottom: 60px;
+    color: #111;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.feature-card {
+    background-color: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    padding: 40px 30px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+}
+
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: #222;
+}
+
+.feature-card p {
+    font-size: 1.1rem;
+    color: #444;
+    line-height: 1.5;
+}
+
+/* CTA Section */
+.cta-section {
+    padding: 120px 40px;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.1) 100%);
+}
+
+.cta-container h2 {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.cta-container p {
+    font-size: 1.3rem;
+    color: #333;
+    margin-bottom: 40px;
+}
+
+.primary-btn {
+    display: inline-block;
+    background-color: #111;
+    color: #fff;
+    padding: 18px 45px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.primary-btn:hover {
+    background-color: #333;
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    color: #fff;
+}
+
+/* Footer */
+.site-footer {
+    text-align: center;
+    padding: 30px;
+    background-color: rgba(0, 0, 0, 0.05);
+    color: #555;
+    font-size: 0.9rem;
+}
